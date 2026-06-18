@@ -1,0 +1,16 @@
+services:
+  db:
+    image: pgrouting/pgrouting:latest
+    container_name: poople-solver-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: poople-solver
+    ports:
+      - "5432:5432"
+    volumes:
+      - poople-solver-data:/var/lib/postgresql/data
+
+volumes:
+  poople-solver-data:
